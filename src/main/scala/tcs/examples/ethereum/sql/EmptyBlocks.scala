@@ -4,13 +4,14 @@ import java.util.Date
 
 import scalikejdbc._
 import tcs.blockchain.BlockchainLib
+import tcs.blockchain.ethereum.EthereumSettings
 import tcs.db.sql.Table
 import tcs.db.{DatabaseSettings, MySQL}
 
 
 object EmptyBlocks {
   def main(args: Array[String]): Unit = {
-    val blockchain = BlockchainLib.getEthereumBlockchain("https://mainnet.infura.io/lGhdnAJw7n56K0xXGP3i:8545")
+    val blockchain = BlockchainLib.getEthereumBlockchain(new EthereumSettings("https://mainnet.infura.io/lGhdnAJw7n56K0xXGP3i:8545"))
     val pg = new DatabaseSettings("ethereum", MySQL, "root", "toor")
 
     val blockTable = new Table(
@@ -34,7 +35,7 @@ object EmptyBlocks {
       }
 
       if (block.transactions.isEmpty) {
-        blockTable.insert(Seq(block.hash, new Date(block.timeStamp.longValue() * 1000), block.miner))
+        blockTable.insert(Seq(block.hash, block.timeStamp, block.miner))
       }
     })
 
