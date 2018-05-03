@@ -100,7 +100,6 @@ class GraphTransactions(
             }
           })
 
-
         model.addStatements(BlockchainURI.TX + tx.hash.toString,
           List(
             (BlockchainURI.TXHASH, tx.hash.toString),
@@ -292,8 +291,8 @@ class GraphTransactions(
     this
   }
 
-  def end(stop : Long) : GraphTransactions = {
-    endBlock = stop
+  def end(end : Long) : GraphTransactions = {
+    endBlock = end
     this
   }
 }
