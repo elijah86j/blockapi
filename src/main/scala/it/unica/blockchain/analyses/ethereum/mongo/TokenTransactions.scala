@@ -1,7 +1,10 @@
 package it.unica.blockchain.analyses.ethereum.mongo
 
 import it.unica.blockchain.blockchains.BlockchainLib
-import it.unica.blockchain.blockchains.ethereum.{ERC20Allowance, ERC20Approve, ERC20BalanceOf, ERC20Transaction, ERC20Transfer, ERC20TransferFrom, ERC721Approve, ERC721BalanceOf, ERC721GetApproved, ERC721IsApprovedForAll, ERC721OwnerOf, ERC721SafeTransferFrom, ERC721SafeTransferFromWithBytes, ERC721SetApprovalForAll, ERC721Transaction, ERC721TransferFrom, EthereumSettings}
+import it.unica.blockchain.blockchains.ethereum.tokenTransactions.ERC20Methods.{ERC20Allowance, ERC20Approve, ERC20BalanceOf, ERC20Transfer, ERC20TransferFrom}
+import it.unica.blockchain.blockchains.ethereum.tokenTransactions.ERC721Methods.{ERC721Approve, ERC721BalanceOf, ERC721GetApproved, ERC721IsApprovedForAll, ERC721OwnerOf, ERC721SafeTransferFrom, ERC721SafeTransferFromWithBytes, ERC721SetApprovalForAll, ERC721TransferFrom}
+import it.unica.blockchain.blockchains.ethereum.tokenTransactions.{ERC20Transaction, ERC721Transaction}
+import it.unica.blockchain.blockchains.ethereum.EthereumSettings
 import it.unica.blockchain.db.DatabaseSettings
 import it.unica.blockchain.mongo.Collection
 
